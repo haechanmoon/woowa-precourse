@@ -1,6 +1,6 @@
 # java-planetlotto-precourse
 
-v1.5 LottoGame 에서 로또 생성 추가
+v1.6 Parser 가 돈 단위 검증
 
 ## 기능 구현 리스트
 
@@ -34,6 +34,7 @@ v1.5 LottoGame 에서 로또 생성 추가
 - [ ] (검증) 숫자들이 숫자형태가 맞는지
 - [x] 입력값을 int(돈)으로 변환
 - [x] (검증) 받은 값이 숫자인지
+- [x] (검증) 받은 돈이 500원단위인지
 
 - **InputView**
 - [x] Console에 입력된 값을 String형태로 반환
