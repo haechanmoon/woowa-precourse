@@ -10,6 +10,7 @@ public class Lotto {
     public Lotto(List<Integer> numbers) {
         Validator.validateNumbersSize(numbers);
         Validator.validateNumberRange(numbers);
+        Validator.validateNumberDuplicated(numbers);
         this.numbers = numbers;
     }
 

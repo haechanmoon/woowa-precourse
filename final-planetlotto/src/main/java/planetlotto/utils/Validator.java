@@ -1,5 +1,6 @@
 package planetlotto.utils;
 
+import java.util.HashSet;
 import java.util.List;
 
 public class Validator {
@@ -16,6 +17,13 @@ public class Validator {
             if(number<1||number>30){
                 throw new IllegalArgumentException(Messages.ERROR_NUMBERS_RANGE);
             }
+        }
+    }
+
+    public static void validateNumberDuplicated(List<Integer> numbers) {
+        HashSet<Integer> validator = new HashSet<>(numbers);
+        if(validator.size()!=numbers.size()){
+            throw new IllegalArgumentException(Messages.ERROR_NUMBERS_DUPLICATED);
         }
     }
 }
