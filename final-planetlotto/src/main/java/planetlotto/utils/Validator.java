@@ -28,8 +28,8 @@ public class Validator {
         }
     }
 
-    public static void validateBonusDuplicated(Lotto winLotto, int bonus) {
-        if(winLotto.matchBonus(bonus)){
+    public static void validateBonusDuplicated(List<Integer> winNums, int bonus) {
+        if(winNums.contains(bonus)){
             throw new IllegalArgumentException(Messages.ERROR_BONUS_DUPLICATED);
         }
     }
