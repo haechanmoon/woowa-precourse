@@ -1,5 +1,6 @@
 package planetlotto.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -40,4 +41,15 @@ class LottoTest {
                 .hasMessageContaining(Messages.ERROR_NUMBERS_DUPLICATED);
     }
 
+    @Test
+    @DisplayName("자신의 번호가 당첨 번호와 맞은 개수 반환하는지")
+    void 당첨개수_반환_검증(){
+        List<Integer> numbers = List.of(1,2,3,4,5);
+        List<Integer> winNums = List.of(1,2,6,7,8);
+
+        Lotto lotto = new Lotto(numbers);
+        int count = lotto.matchNumbers(winNums);
+
+        assertThat(count).isEqualTo(2);
+    }
 }
