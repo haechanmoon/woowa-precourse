@@ -1,16 +1,21 @@
 package planetlotto.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
+import planetlotto.domain.Lotto;
 import planetlotto.domain.LottoStore;
 import planetlotto.domain.Lottos;
 import planetlotto.domain.NumberGenerator;
+import planetlotto.domain.Rank;
+import planetlotto.domain.WinningNumbers;
 import planetlotto.utils.Parser;
 import planetlotto.view.InputView;
 import planetlotto.view.OutputView;
 
 public class LottoGame {
 
+    private static final int PRICE = 500;
     private final NumberGenerator numberGenerator;
 
     public LottoGame(NumberGenerator numberGenerator) {
@@ -21,30 +26,54 @@ public class LottoGame {
         //1. 돈입력받음.
         int money = readMoney();
 
-        //2. 당첨번호 받음
+        //2.로또들을 생성한다.
+        Lottos lottos = purchaseLottos(money);
+
+        //3. 당첨번호 받음
         List<Integer> winNumbers = readNumbers();
 
-        //3. 보너스 번호 받음.
+        //4. 보너스 번호 받음.
         int bonusNumber = readBonusNumber();
 
-        //4. 통계 출력
+        //5. 통계 출력
+        printStatistics(lottos, winNumbers, bonusNumber);
 
 
 
+    }
+
+    private void printStatistics(Lottos lottos, List<Integer> winNumbers, int bonusNumber) {
+        WinningNumbers winningNumbers = new WinningNumbers(winNumbers, bonusNumber);
+        Map<Rank, Integer> result = lottos.calculateResult(winningNumbers);
+        OutputView.printStatistics(result);
+    }
+
+    private Lottos purchaseLottos(int money) {
+        LottoStore lottoStore = new LottoStore(money);
+        Lottos lottos =lottoStore.generateLottos(numberGenerator);
+        OutputView.printLottoHeader(money);
+        List<String> numbers = lottos.lottosNumbers();
+        OutputView.printLottos(numbers);
+        return lottos;
     }
 
     private int readBonusNumber() {
-
+        OutputView.requestBonusNumber();
+        int bonus = retry(()-> Parser.parseBonus(InputView.readInput()));
+        return bonus;
     }
 
     private List<Integer> readNumbers() {
-
+        OutputView.requestWinNumbers();
+        List<Integer> numbers = retry(()-> Parser.parseNumbers(InputView.readInput()));
+        return numbers;
     }
 
 
     private int readMoney() {
         OutputView.requestMoney();
         int money = retry(()-> Parser.parseMoney(InputView.readInput()));
+        return money;
     }
 
 
