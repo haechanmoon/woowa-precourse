@@ -52,4 +52,16 @@ class LottoTest {
 
         assertThat(count).isEqualTo(2);
     }
+
+    @Test
+    @DisplayName("자신의 번호가 보너스 번호와 맞았을 때 잘 반환하는지")
+    void 보너스번호_비교_검증(){
+        List<Integer> numbers = List.of(1,2,3,4,5);
+        int bonus = 3;
+
+        Lotto lotto = new Lotto(numbers);
+        boolean flag = lotto.matchBonus(bonus);
+
+        assertThat(flag).isEqualTo(true);
+    }
 }
