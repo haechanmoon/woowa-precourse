@@ -23,4 +23,14 @@ public class Lotto {
         return numbers.toString();
     }
 
+    public int matchNumbers(List<Integer> numbers){
+        int count=0;
+        for(int num : this.numbers){
+            if(numbers.contains(num)){
+                count++;
+            }
+        }
+        return count;
+    }
+
 }
