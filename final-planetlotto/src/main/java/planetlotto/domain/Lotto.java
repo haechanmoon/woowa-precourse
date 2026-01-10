@@ -1,5 +1,7 @@
 package planetlotto.domain;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import planetlotto.utils.Validator;
 
@@ -11,7 +13,14 @@ public class Lotto {
         Validator.validateNumbersSize(numbers);
         Validator.validateNumberRange(numbers);
         Validator.validateNumberDuplicated(numbers);
-        this.numbers = numbers;
+        List<Integer> sortNumbers = new ArrayList<>(numbers);
+        Collections.sort(sortNumbers);
+        this.numbers = sortNumbers;
+    }
+
+    @Override
+    public String toString(){
+
     }
 
 }
