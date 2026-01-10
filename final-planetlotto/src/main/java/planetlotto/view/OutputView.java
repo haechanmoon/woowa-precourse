@@ -83,4 +83,8 @@ public class OutputView {
             System.out.printf("%s (%,d원) - %d개%n", rank.getNames(),rank.getPrize(), result.getOrDefault(rank, 0));
         }
     }
+
+    public static void printRate(double rate) {
+        System.out.printf(Messages.PRINT_RATE,rate);
+    }
 }

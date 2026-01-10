@@ -3,11 +3,12 @@ package planetlotto.controller;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
-import planetlotto.domain.Lotto;
+import planetlotto.domain.Calculator;
 import planetlotto.domain.LottoStore;
 import planetlotto.domain.Lottos;
 import planetlotto.domain.NumberGenerator;
 import planetlotto.domain.Rank;
+import planetlotto.domain.SoundPlayer;
 import planetlotto.domain.WinningNumbers;
 import planetlotto.utils.Parser;
 import planetlotto.view.InputView;
@@ -23,6 +24,10 @@ public class LottoGame {
     }
 
     public void start() {
+        //0. sound 출력
+        printPlaySound();
+
+
         //1. 돈입력받음.
         int money = readMoney();
 
@@ -34,12 +39,29 @@ public class LottoGame {
 
         //4. 보너스 번호 받음.
         int bonusNumber = readBonusNumber();
-
+        WinningNumbers winningNumbers = new WinningNumbers(winNumbers, bonusNumber);
         //5. 통계 출력
         printStatistics(lottos, winNumbers, bonusNumber);
+        double ratio = printRate(money,lottos, winningNumbers);
+        printResultSound(ratio);
+    }
 
+    private void printPlaySound() {
+        String fileName = "resources/normal.mp3";
+        SoundPlayer soundPlayer = new SoundPlayer();
+        soundPlayer.Play(fileName);
+    }
 
+    private void printResultSound(double ratio) {
 
+    }
+
+    private double printRate(int money, Lottos lottos,WinningNumbers winningNumbers) {
+
+        Calculator calculator = new Calculator(lottos.calculateResult(winningNumbers));
+        double rate = calculator.calculateRate(money);
+        OutputView.printRate(rate);
+        return rate;
     }
 
     private void printStatistics(Lottos lottos, List<Integer> winNumbers, int bonusNumber) {

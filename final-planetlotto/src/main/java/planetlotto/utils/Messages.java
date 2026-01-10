@@ -6,6 +6,7 @@ public class Messages {
     public static final String REQUEST_WIN_NUMBERS = "\n지난 주 당첨 번호를 입력해 주세요.";
     public static final String REQUEST_BONUS_NUMBER = "\n보너스 번호를 입력해 주세요.";
     public static final String STATISTICS_HEADER = "\n당첨 통계\n---";
+    public static final String PRINT_RATE = "총 수익률 %.1f%%";
 
 
     private static final String ERROR_PREFIX = "[ERROR] ";
