@@ -7,7 +7,7 @@ import planetlotto.domain.RandomNumberGenerator;
 public class Application {
     public static void main(String[] args) {
         NumberGenerator numberGenerator = new RandomNumberGenerator();
-        LottoGame game = new LottoGame();
+        LottoGame game = new LottoGame(numberGenerator);
         game.start();
     }
 }

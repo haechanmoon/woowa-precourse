@@ -49,4 +49,8 @@ public class OutputView {
     public static void printError(String message) {
         System.out.println(message);
     }
+
+    public static void requestMoney() {
+        System.out.println(Messages.REQUEST_MONEY);
+    }
 }

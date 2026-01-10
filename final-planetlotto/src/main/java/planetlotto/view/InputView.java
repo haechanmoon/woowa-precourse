@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import planetlotto.utils.Validator;
 
 public class InputView {
     public static int askAmount() {
@@ -40,4 +41,9 @@ public class InputView {
         }
     }
 
+    public static String readInput() {
+        String input = Console.readLine();
+        Validator.validateIsBlank(input);
+        return input;
+    }
 }
