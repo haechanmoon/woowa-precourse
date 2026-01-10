@@ -33,4 +33,10 @@ public class Validator {
             throw new IllegalArgumentException(Messages.ERROR_BONUS_DUPLICATED);
         }
     }
+
+    public static void validateMoneyUnit(int money) {
+        if(!(money%500==0)||money==0){
+            throw new IllegalArgumentException(Messages.ERROR_MONEY_UNIT);
+        }
+    }
 }
