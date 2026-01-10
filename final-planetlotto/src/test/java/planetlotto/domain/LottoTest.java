@@ -22,12 +22,22 @@ class LottoTest {
 
     @Test
     @DisplayName("(예외) 번호의 범위가 1~30을 넘어섰을 때")
-    void 번호_중복(){
+    void 번호_범위_검증(){
         List<Integer> numbers = List.of(1,2,3,4,31);
 
         assertThatThrownBy(()-> new Lotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(Messages.ERROR_NUMBERS_RANGE);
+    }
+
+    @Test
+    @DisplayName("(예외) 자신의 번호가 중복되었을 때")
+    void 번호_중복_검증(){
+        List<Integer> numbers = List.of(1,2,3,4,4);
+
+        assertThatThrownBy(()-> new Lotto(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(Messages.ERROR_NUMBERS_DUPLICATED);
     }
 
 }
