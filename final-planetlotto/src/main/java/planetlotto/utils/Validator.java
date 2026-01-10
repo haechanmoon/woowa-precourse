@@ -51,4 +51,10 @@ public class Validator {
             throw new IllegalArgumentException(Messages.ERROR_IS_BLANK);
         }
     }
+
+    public static void validateBonusSize(int bonus) {
+        if(bonus<1||bonus>30){
+            throw new IllegalArgumentException(Messages.ERROR_BONUS_RANGE);
+        }
+    }
 }

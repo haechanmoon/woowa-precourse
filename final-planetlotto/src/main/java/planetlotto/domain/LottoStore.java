@@ -10,7 +10,6 @@ public class LottoStore {
     private final int money;
 
     public LottoStore(int money) {
-        Validator.validateMoneyUnit(money);
         this.money = money;
     }
 

@@ -9,4 +9,10 @@ public class Messages {
     public static final String REQUEST_MONEY = "구입금액을 입력해 주세요.";
     public static final String ERROR_IS_NOT_DIGIT = "구매금액은 숫자여야 합니다.";
     public static final String ERROR_IS_BLANK = "값을 입력해주시기 바랍니다.";
+    public static final String PRINT_LOTTO_HEADER = "%n%d개를 구매했습니다.%n";
+    public static final String REQUEST_WIN_NUMBERS = "\n지난 주 당첨 번호를 입력해 주세요.";
+    public static final String REQUEST_BONUS_NUMBER = "\n보너스 번호를 입력해 주세요.";
+    public static final String ERROR_BONUS_RANGE = "값의 범위를 확인해 주시기 바랍니다.";
+    public static final String STATISTICS_HEADER = "\n당첨 통계\n---";
 }
+

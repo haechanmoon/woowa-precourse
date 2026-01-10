@@ -1,5 +1,6 @@
 package planetlotto.domain;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -36,4 +37,13 @@ public class Lottos {
     public List<Lotto> getLottos() {
         return lottos;
     }
+
+    public List<String> lottosNumbers(){
+        List<String> lottoNumbers = new ArrayList<>();
+        for(Lotto lotto : lottos){
+            lottoNumbers.add(lotto.toString());
+        }
+        return lottoNumbers;
+    }
+
 }

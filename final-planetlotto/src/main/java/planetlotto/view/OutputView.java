@@ -3,6 +3,8 @@ package planetlotto.view;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import planetlotto.domain.Lottos;
+import planetlotto.domain.Rank;
 import planetlotto.utils.Messages;
 
 import static java.lang.System.lineSeparator;
@@ -52,5 +54,30 @@ public class OutputView {
 
     public static void requestMoney() {
         System.out.println(Messages.REQUEST_MONEY);
+    }
+
+    public static void printLottoHeader(int money) {
+        System.out.printf(Messages.PRINT_LOTTO_HEADER,money);
+    }
+
+    public static void printLottos(List<String> lottoNumbers) {
+        for(String numbers : lottoNumbers){
+            System.out.println(numbers+"\n");
+        }
+    }
+
+    public static void requestWinNumbers() {
+        System.out.println(Messages.REQUEST_WIN_NUMBERS);
+    }
+
+    public static void requestBonusNumber() {
+        System.out.println(Messages.REQUEST_BONUS_NUMBER);
+    }
+
+    public static void printStatistics(Map<Rank, Integer> result) {
+        System.out.println(Messages.STATISTICS_HEADER);
+        for(Rank rank : Rank.values()){
+
+        }
     }
 }
