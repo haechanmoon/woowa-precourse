@@ -9,6 +9,7 @@ import planetlotto.domain.Lottos;
 import planetlotto.domain.NumberGenerator;
 import planetlotto.domain.Rank;
 import planetlotto.domain.SoundPlayer;
+import planetlotto.domain.Sounds;
 import planetlotto.domain.WinningNumbers;
 import planetlotto.utils.Parser;
 import planetlotto.view.InputView;
@@ -25,7 +26,7 @@ public class LottoGame {
 
     public void start() {
         //0. sound 출력
-        printPlaySound();
+        //printPlaySound();
 
 
         //1. 돈입력받음.
@@ -43,18 +44,23 @@ public class LottoGame {
         //5. 통계 출력
         printStatistics(lottos, winNumbers, bonusNumber);
         double ratio = printRate(money,lottos, winningNumbers);
-        printResultSound(ratio);
+        //printResultSound(ratio);
     }
 
     private void printPlaySound() {
-        String fileName = "resources/normal.mp3";
+        String fileName = Sounds.NORMAL.getDirectory();
         SoundPlayer soundPlayer = new SoundPlayer();
         soundPlayer.Play(fileName);
     }
 
     private void printResultSound(double ratio) {
-
+        Sounds sounds = Sounds.of(ratio);
+        SoundPlayer soundPlayer = new SoundPlayer();
+        soundPlayer.Play(sounds.getDirectory());
+        System.out.println(sounds.getName());
     }
+
+
 
     private double printRate(int money, Lottos lottos,WinningNumbers winningNumbers) {
 

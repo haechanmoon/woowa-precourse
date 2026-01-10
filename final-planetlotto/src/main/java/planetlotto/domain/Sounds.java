@@ -8,7 +8,7 @@ public enum Sounds {
     ;
 
 
-    private final int ratio;
+    private final double ratio;
     private final String name;
     private final String directory;
 
@@ -18,7 +18,7 @@ public enum Sounds {
         this.directory = directory;
     }
 
-    public static Sounds of(int ratio){
+    public static Sounds of(double ratio){
         for(Sounds sounds : Sounds.values()){
             if(ratio>0&&ratio<100){
                 return NORMAL;
@@ -31,5 +31,13 @@ public enum Sounds {
             }
         }
         return NORMAL;
+    }
+
+    public String getDirectory() {
+        return directory;
+    }
+
+    public String getName() {
+        return name;
     }
 }
