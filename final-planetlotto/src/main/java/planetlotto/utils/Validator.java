@@ -2,6 +2,7 @@ package planetlotto.utils;
 
 import java.util.HashSet;
 import java.util.List;
+import planetlotto.domain.Lotto;
 
 public class Validator {
     private static final int LOTTO_SIZE = 5;
@@ -24,6 +25,12 @@ public class Validator {
         HashSet<Integer> validator = new HashSet<>(numbers);
         if(validator.size()!=numbers.size()){
             throw new IllegalArgumentException(Messages.ERROR_NUMBERS_DUPLICATED);
+        }
+    }
+
+    public static void validateBonusDuplicated(Lotto winLotto, int bonus) {
+        if(winLotto.matchBonus(bonus)){
+            throw new IllegalArgumentException(Messages.ERROR_BONUS_DUPLICATED);
         }
     }
 }
