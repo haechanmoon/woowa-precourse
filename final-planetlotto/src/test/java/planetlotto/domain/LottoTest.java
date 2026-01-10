@@ -20,4 +20,14 @@ class LottoTest {
                 .hasMessageContaining(Messages.ERROR_NUMBERS_SIZE);
     }
 
+    @Test
+    @DisplayName("(예외) 번호의 범위가 1~30을 넘어섰을 때")
+    void 번호_중복(){
+        List<Integer> numbers = List.of(1,2,3,4,31);
+
+        assertThatThrownBy(()-> new Lotto(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(Messages.ERROR_NUMBERS_RANGE);
+    }
+
 }
