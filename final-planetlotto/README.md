@@ -1,6 +1,6 @@
 # java-planetlotto-precourse
 
-v1.3 Parser 와 InputView역할 지우기. 다시 다 작성 되어 있음. 
+v1.4 Parser와 InputView 그냥 쓰던대로 쓰기
 
 ## 기능 구현 리스트
 
@@ -26,6 +26,16 @@ v1.3 Parser 와 InputView역할 지우기. 다시 다 작성 되어 있음.
 - **LottoStore**
 - [x] 받은 액수에 따라 로또 생성(장당 500원)
 - [x] (검증) 받은 액수가 500원 단위인지
+
+
+- **Parser**
+- [ ] 입력값을 List<Integer> 형태로 반환
+- [ ] (검증) 숫자 중 빈 값은 없는지
+- [ ] (검증) 숫자들이 숫자형태가 맞는지
+
+- **InputView**
+- [ ] Console에 입력된 값을 String형태로 반환
+- [ ] (검증) 빈 값은 아닌지
 
 - **Rank**
 - [x] 당첨번호와 보너스번호 일치 여부 판단 후 자신의 랭크 반환
