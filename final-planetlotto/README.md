@@ -1,6 +1,6 @@
 # java-planetlotto-precourse
 
-v1.4 Parser와 InputView 그냥 쓰던대로 쓰기
+v1.5 LottoGame 에서 로또 생성 추가
 
 ## 기능 구현 리스트
 
@@ -44,6 +44,7 @@ v1.4 Parser와 InputView 그냥 쓰던대로 쓰기
 
 - **LottoGame(Controller)**
 - [x] 돈을 입력받는다
+- [ ] 로또들을 생성한다.
 - [ ] 당첨번호를 입력받는다
 - [ ] 보너스 번호를 입력받는다
 - [ ] 당첨 통계를 낸다
