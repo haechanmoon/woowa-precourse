@@ -39,4 +39,5 @@ public class InputView {
             throw new IllegalArgumentException("보너스 번호는 숫자여야 합니다.");
         }
     }
+
 }

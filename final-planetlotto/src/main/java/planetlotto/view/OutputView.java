@@ -3,6 +3,7 @@ package planetlotto.view;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import planetlotto.utils.Messages;
 
 import static java.lang.System.lineSeparator;
 
@@ -43,5 +44,9 @@ public class OutputView {
 
     public static void printErrorMessage(final String message) {
         System.out.printf("[ERROR] %s%n", message);
+    }
+
+    public static void printError(String message) {
+        System.out.println(message);
     }
 }
