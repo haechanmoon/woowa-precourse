@@ -1,0 +1,23 @@
+package planetlotto.domain;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import planetlotto.utils.Messages;
+
+class LottoTest {
+
+    @Test
+    @DisplayName("(예외) 자신의 번호가 5개가 아닐 때")
+    void 번호_개수_검증(){
+        List<Integer> numbers = List.of(1,2,3,4,5,6);
+
+        assertThatThrownBy(()->new Lotto(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(Messages.ERROR_NUMBERS_SIZE);
+    }
+
+}
