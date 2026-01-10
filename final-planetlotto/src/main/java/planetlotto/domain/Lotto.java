@@ -9,6 +9,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         Validator.validateNumbersSize(numbers);
+        Validator.validateNumberRange(numbers);
         this.numbers = numbers;
     }
 

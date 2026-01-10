@@ -12,6 +12,10 @@ public class Validator {
     }
 
     public static void validateNumberRange(List<Integer> numbers) {
-
+        for(int number : numbers){
+            if(number<1||number>30){
+                throw new IllegalArgumentException(Messages.ERROR_NUMBERS_RANGE);
+            }
+        }
     }
 }
