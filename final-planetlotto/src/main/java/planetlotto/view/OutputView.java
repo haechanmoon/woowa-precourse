@@ -8,8 +8,11 @@ import planetlotto.domain.Rank;
 import planetlotto.utils.Messages;
 
 import static java.lang.System.lineSeparator;
+import static java.lang.System.setOut;
 
 public class OutputView {
+    private static final int LOTTO_PRICE = 500;
+
     public static void printPurchasedLottos(final List<List<Integer>> lottos) {
         final String header = String.format("%d개를 구매했습니다.", lottos.size());
         final String output = lottos.stream()
@@ -57,12 +60,12 @@ public class OutputView {
     }
 
     public static void printLottoHeader(int money) {
-        System.out.printf(Messages.PRINT_LOTTO_HEADER,money);
+        System.out.printf(Messages.PRINT_LOTTO_HEADER,money/LOTTO_PRICE);
     }
 
     public static void printLottos(List<String> lottoNumbers) {
         for(String numbers : lottoNumbers){
-            System.out.println(numbers+"\n");
+            System.out.println(numbers);
         }
     }
 
@@ -77,7 +80,7 @@ public class OutputView {
     public static void printStatistics(Map<Rank, Integer> result) {
         System.out.println(Messages.STATISTICS_HEADER);
         for(Rank rank : Rank.values()){
-
+            System.out.printf("%s (%,d원) - %d개%n", rank.getNames(),rank.getPrize(), result.getOrDefault(rank, 0));
         }
     }
 }
