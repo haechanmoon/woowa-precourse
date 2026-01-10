@@ -21,4 +21,8 @@ public class WinningNumbers {
     public int matchNumbers(Lotto lotto){
         return lotto.matchNumbers(winNums);
     }
+
+    public boolean matchBonus(Lotto lotto) {
+        return lotto.matchBonus(bonus);
+    }
 }
