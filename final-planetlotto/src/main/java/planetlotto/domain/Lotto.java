@@ -1,4 +1,15 @@
 package planetlotto.domain;
 
+import java.util.List;
+import planetlotto.utils.Validator;
+
 public class Lotto {
+
+    private final List<Integer> numbers;
+
+    public Lotto(List<Integer> numbers) {
+        Validator.validateNumbersSize(numbers);
+        this.numbers = numbers;
+    }
+
 }
