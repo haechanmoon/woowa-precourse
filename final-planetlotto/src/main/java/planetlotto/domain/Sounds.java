@@ -2,9 +2,9 @@ package planetlotto.domain;
 
 public enum Sounds {
 
-    NORMAL(50, "꽝은 아니네요!", "resources/normal.mp3"),
-    MISS(0,"꽝입니다!", "resources/miss.mp3"),
-    WIN(100, "축하드립니다~!", "resources/congradulation.mp3")
+    NORMAL(50, "꽝은 아니네요!", "normal.mp3"),
+    MISS(0,"꽝입니다!", "miss.mp3"),
+    WIN(100, "축하드립니다~!", "congradulation.mp3")
     ;
 
 

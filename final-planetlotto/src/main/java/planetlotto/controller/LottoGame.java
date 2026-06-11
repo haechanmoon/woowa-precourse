@@ -26,7 +26,7 @@ public class LottoGame {
 
     public void start() {
         //0. sound 출력
-        //printPlaySound();
+        printPlaySound();
 
 
         //1. 돈입력받음.
@@ -39,12 +39,12 @@ public class LottoGame {
         List<Integer> winNumbers = readNumbers();
 
         //4. 보너스 번호 받음.
-        int bonusNumber = readBonusNumber();
-        WinningNumbers winningNumbers = new WinningNumbers(winNumbers, bonusNumber);
+        WinningNumbers winningNumbers = readWinningNumbers(winNumbers);
+        
         //5. 통계 출력
-        printStatistics(lottos, winNumbers, bonusNumber);
+        printStatistics(lottos, winningNumbers);
         double ratio = printRate(money,lottos, winningNumbers);
-        //printResultSound(ratio);
+        printResultSound(ratio);
     }
 
     private void printPlaySound() {
@@ -70,8 +70,7 @@ public class LottoGame {
         return rate;
     }
 
-    private void printStatistics(Lottos lottos, List<Integer> winNumbers, int bonusNumber) {
-        WinningNumbers winningNumbers = new WinningNumbers(winNumbers, bonusNumber);
+    private void printStatistics(Lottos lottos, WinningNumbers winningNumbers) {
         Map<Rank, Integer> result = lottos.calculateResult(winningNumbers);
         OutputView.printStatistics(result);
     }
@@ -85,23 +84,26 @@ public class LottoGame {
         return lottos;
     }
 
-    private int readBonusNumber() {
-        OutputView.requestBonusNumber();
-        int bonus = retry(()-> Parser.parseBonus(InputView.readInput()));
-        return bonus;
+    private WinningNumbers readWinningNumbers(List<Integer> winNumbers) {
+        return retry(() -> {
+            OutputView.requestBonusNumber();
+            int bonusNumber = Parser.parseBonus(InputView.readInput());
+            return new WinningNumbers(winNumbers, bonusNumber);
+        });
     }
 
     private List<Integer> readNumbers() {
-        OutputView.requestWinNumbers();
-        List<Integer> numbers = retry(()-> Parser.parseNumbers(InputView.readInput()));
-        return numbers;
+        return retry(() -> {
+            OutputView.requestWinNumbers();
+            return Parser.parseNumbers(InputView.readInput());
+        });
     }
 
-
     private int readMoney() {
-        OutputView.requestMoney();
-        int money = retry(()-> Parser.parseMoney(InputView.readInput()));
-        return money;
+        return retry(() -> {
+            OutputView.requestMoney();
+            return Parser.parseMoney(InputView.readInput());
+        });
     }
 
 
