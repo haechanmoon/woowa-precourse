@@ -1,0 +1,16 @@
+# Gradle
+.gradle
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Mac OS
+.DS_Store
+
+# VS Code
+.vscode/
